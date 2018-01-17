@@ -11,7 +11,7 @@
 在该Scene或Node初始化时，创建一个listener，再将该listener注册到Director内包含的Dispatcher中。具体操作参考两个地方：
 1. http://cocos2d-x.org/docs/cocos2d-x/en/event_dispatcher/registering.html
 
-2. 具体的应用操作： https://github.com/chukong/programmers-guide-samples/blob/v3.10/cpp/src/chapter7/Chapter7_1.cpp#L58
+2. 比较完整的操作过程： https://github.com/chukong/programmers-guide-samples/blob/v3.10/cpp/src/chapter7/Chapter7_1.cpp#L58
 
 看了看代码，Scene的初始化可以用两种方式：
 1. 从Scene类的create()函数得到一个Scene对象，再用addChild加各种想要的东西，以及上面提到的加listener与注册listener操作。其中回调函数(callback)用lambda表达式写好而无需在别处定义。整个过程都写在一个独立的create…Scene()函数里。Programmers-guide-sameples这个项目就是这样做的。
