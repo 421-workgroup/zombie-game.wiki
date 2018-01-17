@@ -9,12 +9,14 @@
 你可以为每个Scene，或者每个Node，写一个someEventCallBack函数（这个名字可以随便取，但这样命名可读性更好），用来响应各个客观事件(如键盘的某个键按下)。这样就可以实现控制人物移动。
 
 在该Scene或Node初始化时，创建一个listener，再将该listener注册到Director内包含的Dispatcher中。具体操作参考两个地方：
-	1. http://cocos2d-x.org/docs/cocos2d-x/en/event_dispatcher/registering.html
-	2. 具体的应用操作： https://github.com/chukong/programmers-guide-samples/blob/v3.10/cpp/src/chapter7/Chapter7_1.cpp#L58
+1. http://cocos2d-x.org/docs/cocos2d-x/en/event_dispatcher/registering.html
+
+2. 具体的应用操作： https://github.com/chukong/programmers-guide-samples/blob/v3.10/cpp/src/chapter7/Chapter7_1.cpp#L58
 
 看了看代码，Scene的初始化可以用两种方式：
-	1. 从Scene类的create()函数得到一个Scene对象，再用addChild加各种想要的东西，以及上面提到的加listener与注册listener操作。其中回调函数(callback)用lambda表达式写好而无需在别处定义。整个过程都写在一个独立的create…Scene()函数里。Programmers-guide-sameples这个项目就是这样做的。
-	2. 继承Scene类，回调函数作为该类的成员函数加入该类；重写init()方法，在init()方法里面做1中的这些事情。我们的helloworld项目就是这样做的。
+1. 从Scene类的create()函数得到一个Scene对象，再用addChild加各种想要的东西，以及上面提到的加listener与注册listener操作。其中回调函数(callback)用lambda表达式写好而无需在别处定义。整个过程都写在一个独立的create…Scene()函数里。Programmers-guide-sameples这个项目就是这样做的。
+
+2. 继承Scene类，回调函数作为该类的成员函数加入该类；重写init()方法，在init()方法里面做1中的这些事情。我们的helloworld项目就是这样做的。
 
 为Node对象写“回调函数”的例子好像未在文档提供的demo中出现。但我们估计得用到。
 
